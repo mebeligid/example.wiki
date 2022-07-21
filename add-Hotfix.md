@@ -1,18 +1,18 @@
-
- # --------------------------------------------------------
  # hotfix-<number.version>
- # --------------------------------------------------------
  
-  #Создание
+  # Создание
+```
     $ git checkout -b hotfix-1.2.1 master
     $ ./bump-version.sh 1.2.1
     $ git commit -a -m "Bumped version number to 1.2.1"
- 
-  #Работа
+``` 
+  # Работа
+```
     $ git commit -m "Fixed severe production problem 1"
     $ git commit -m "Fixed severe production problem 2"
- 
-  #Закрытие
+``` 
+  # Закрытие
+```
     $ git checkout master
     $ git merge --no-ff hotfix-1.2.1
         (Отчёт об изменениях)
@@ -21,7 +21,7 @@
     $ git checkout develop
     $ git merge --no-ff hotfix-1.2.1
         (Отчёт об изменениях)
-
+```
     У этого правила есть одно исключение: если в данный момент существует ветвь релиза (release branch), 
 	то ветвь исправления (hotfix branch) должна вливаться в неё, 
 	а не в ветвь разработки (develop).
@@ -31,5 +31,6 @@
 	пока будет завершено издание текущего релиза, 
 	Вы всё же можете влить исправления (bugfix) в ветвь разработки (develop), 
 	и это будет вполне безопасно).
-
+```
     $ git branch -d hotfix-1.2.1
+```
